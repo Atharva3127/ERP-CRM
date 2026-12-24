@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Cross Laboratories — ODP Phase 1 (v1.1) Master Demo Portal | Nexera Hi-Tech Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F5F7FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --brand: #1D4ED8;
+      --brand-hover: #1E40AF;
+      --brand-soft: #EFF6FF;
+      --brand-border: #BFDBFE;
+
+      --ok-bg: #ECFDF5;
+      --ok-text: #047857;
+      --ok-border: #A7F3D0;
+
+      --warn-bg: #FFFBEB;
+      --warn-text: #B45309;
+      --warn-border: #FDE68A;
+
+      --sidebar-w: 260px;
+      --topbar-h: 58px;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-frame: 0 16px 40px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.22);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell { display: flex; min-height: 100vh; }
+
+    /* ================= LEFT SIDEBAR ================= */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: width 0.2s ease;
+    }
+
+    .sidebar-brand {
+      height: var(--topbar-h);
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px; height: 30px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name { font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); line-height: 1.2; }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px 10px;
+      overflow-y: auto;
+    }
+
+    .nav-group-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 8px 10px 6px;
+    }
+    .nav-group-title:first-child { padding-top: 2px; }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 2px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font);
+      font-size: 12.2px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .nav-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .nav-btn.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+
+    .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .nav-idx {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      width: 22px;
+      flex-shrink: 0;
+    }
+    .nav-btn.active .nav-idx { color: var(--brand); }
+    .nav-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .nav-btn.active .nav-pill { background: #DBEAFE; color: var(--brand); }
+
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ================= MAIN AREA & TOPBAR ================= */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-tag {
+      font-size: 11px; font-weight: 600; color: var(--brand);
+      background: var(--brand-soft); padding: 3px 8px; border-radius: 5px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 15px; font-weight: 700; color: var(--text-primary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .seg-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg-btn {
+      padding: 5px 11px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand);
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ================= BUTTONS & BADGES ================= */
+    .btn {
+      height: 34px; padding: 0 13px; border-radius: var(--radius);
+      font-family: var(--font); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+      text-decoration: none; transition: all 0.14s;
+    }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 11.5px; border-radius: 6px; }
+    .btn-primary { background: var(--brand); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary { background: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary); }
+    .btn-secondary:hover { background: var(--bg-subtle); }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 11px; font-weight: 600;
+      white-space: nowrap; border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge-info { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-border); }
+    .badge-neutral { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+    .mono { font-family: var(--mono); font-size: 11.5px; }
+
+    /* ================= DIRECTORY PORTAL VIEW ================= */
+    .portal-body {
+      padding: 24px 28px 48px;
+      max-width: 1360px;
+      width: 100%;
+    }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .kpi {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 24px; font-weight: 700; color: var(--text-primary); margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-secondary); }
+
+    .info-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 12px;
+    }
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Guided Tour Cards */
+    .tour-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      font-family: var(--font);
+    }
+    .tour-card:hover { border-color: var(--brand); box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08); }
+    .tour-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tour-name { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+    .tour-desc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.45; }
+    .tour-cta { font-size: 11.5px; font-weight: 600; color: var(--brand); }
+
+    /* Search Toolbar */
+    .search-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+    .input {
+      height: 36px; padding: 0 12px;
+      border-radius: var(--radius); border: 1px solid var(--border-strong);
+      background: var(--bg-surface); font-family: var(--font);
+      font-size: 12.5px; color: var(--text-primary); outline: none;
+    }
+    .input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+
+    /* Module Cards */
+    .mod-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .mod-card:hover { border-color: #93C5FD; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06); }
+    .mod-card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .mod-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mod-code {
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      color: var(--brand); background: var(--brand-soft);
+      padding: 2px 7px; border-radius: 5px;
+    }
+    .mod-title { font-size: 14.5px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .mod-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+
+    .screen-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .screen-chip {
+      font-size: 10.8px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mod-file-hint {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .mod-card-foot {
+      padding: 12px 18px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ================= LIVE VIEWER STAGE ================= */
+    .viewer-wrap {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      background: #E2E8F0;
+      min-height: calc(100vh - var(--topbar-h));
+    }
+    .viewer-wrap.active { display: flex; }
+    .portal-body.hidden { display: none; }
+
+    .viewer-toolbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
+    .viewer-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .viewer-stage {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .frame-container {
+      width: 100%;
+      height: calc(100vh - 134px);
+      background: #FFFFFF;
+      border-radius: 10px;
+      box-shadow: var(--shadow-frame);
+      overflow: hidden;
+      transition: width 0.22s ease;
+    }
+    .frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    /* ================= FILENAME CONFIG MODAL ================= */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 680px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-body { padding: 18px 20px; max-height: 70vh; overflow-y: auto; }
+    .modal-footer {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    .map-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .map-label { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 24px;
+      background: #0F172A; color: #FFFFFF; padding: 11px 16px;
+      border-radius: 8px; font-size: 12.5px; font-weight: 500;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      display: none; z-index: 200;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1150px) {
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .grid-4, .grid-3, .grid-2, .map-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- ================= LEFT SIDEBAR (ALL 9 MODULES) ================= -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Blue Cross Labs</div>
+        <div class="brand-sub">ODP Phase 1 • Master Hub</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav" aria-label="All 9 ODP Modules"></nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="btn btn-sm btn-secondary" style="width:100%;" onclick="openFileConfig()">
+        Configure Local Filenames
+      </button>
+      <div class="footer-meta">
+        <span>9 Modules • 81 Screens</span>
+        <span class="mono">v1.1</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN AREA ================= -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-tag" id="topTag">Master Demo Portal</span>
+        <span class="topbar-title" id="topTitle">Blue Cross Laboratories — Operational Digitalization Platform (Phase 1)</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="seg-control">
+          <button type="button" id="btnModePortal" class="seg-btn active" onclick="setMode('portal')">Module Directory</button>
+          <button type="button" id="btnModeViewer" class="seg-btn" onclick="setMode('viewer')">Live Interactive Viewer</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="startTour('exec_walkthrough')">
+          Launch Client Tour &rarr;
+        </button>
+      </div>
+    </header>
+
+    <!-- =============================================================== -->
+    <!-- MODE 1: EXECUTIVE MODULE DIRECTORY                              -->
+    <!-- =============================================================== -->
+    <main id="portalView" class="portal-body">
+
+      <div class="info-banner">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Nexera Hi-Tech Solutions &bull; Client Presentation &amp; UAT Walkthrough Hub</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+            Keep <span class="mono" style="color:var(--text-primary); font-weight:600;">index.html</span> in the same folder as your 9 downloaded module HTML files. If you renamed any file locally (e.g. <span class="mono">Module 1.html</span>), click <strong>Configure Local Filenames</strong> in the bottom-left sidebar.
+          </div>
+        </div>
+        <span class="badge badge-ok">SAP-Independent Phase 1</span>
+      </div>
+
+      <!-- 4 Executive Scope KPI Cards -->
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="kpi-label">Functional Modules</div>
+          <div class="kpi-val">9</div>
+          <div class="kpi-sub">Core Platform through Management MIS</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Total Logical Screens</div>
+          <div class="kpi-val">81</div>
+          <div class="kpi-sub">~62 Unique UI Builds via 7 Templates</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Confirmed Log Book Formats</div>
+          <div class="kpi-val" style="color:var(--ok-text);">26 / 26</div>
+          <div class="kpi-sub">Appendix A Digitized &amp; Rule-Validated</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Target Plant Rollout</div>
+          <div class="kpi-val">Nashik &amp; Goa</div>
+          <div class="kpi-sub">cGMP, WHO-GMP &amp; 21 CFR Part 11 Ready</div>
+        </div>
+      </div>
+
+      <!-- Guided Client Demo Walkthroughs -->
+      <div class="section-head">
+        <span class="section-title">Guided Client Demo Walkthroughs (1-Click Step-Through)</span>
+      </div>
+      <div class="grid-4" id="toursGrid"></div>
+
+      <!-- Search & Filter Bar -->
+      <div class="section-head">
+        <span class="section-title">All 9 Phase 1 Modules (81 Interactive Screens)</span>
+        <span id="matchCount" class="mono" style="color:var(--text-muted);">Showing 9 of 9 Modules</span>
+      </div>
+
+      <div class="search-bar">
+        <input id="searchBox" type="text" class="input" style="flex:1; min-width:260px;" placeholder="Search any module, log book format (e.g. Granulation, Pass Box, Balance, IPQA, Drain, CO2, JSA)..." oninput="renderModuleCards()" />
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select id="statusFilter" class="input" onchange="renderModuleCards()">
+            <option value="ALL">All Modules (9)</option>
+            <option value="CONFIRMED">Contains Confirmed Log Books</option>
+            <option value="GOVERNANCE">Governance, Admin &amp; MIS</option>
+          </select>
+          <button type="button" class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+        </div>
+      </div>
+
+      <!-- 9 Module Cards Grid -->
+      <div class="grid-3" id="modulesGrid"></div>
+    </main>
+
+    <!-- =============================================================== -->
+    <!-- MODE 2: LIVE INTERACTIVE VIEWER (EMBEDDED MODULE PREVIEW)       -->
+    <!-- =============================================================== -->
+    <section id="viewerView" class="viewer-wrap">
+      <div class="viewer-toolbar">
+        <div class="viewer-left">
+          <button type="button" class="btn btn-sm btn-secondary" onclick="setMode('portal')">&larr; All Modules</button>
+          <span id="tourPill" class="badge badge-info" style="display:none;"></span>
+          <select id="viewerSelect" class="input" style="height:30px; max-width:440px; flex:1;" onchange="loadModuleInViewer(this.value)"></select>
+        </div>
+
+        <div class="viewer-right">
+          <div class="seg-control">
+            <button type="button" data-vp="desktop" class="seg-btn active" onclick="setViewport('desktop')">Desktop (100%)</button>
+            <button type="button" data-vp="tablet" class="seg-btn" onclick="setViewport('tablet')">Shop-Floor Tablet</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="stepModule(-1)" title="Previous Module (Alt+Left)">Prev</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="stepModule(1)" title="Next Module (Alt+Right)">Next &rarr;</button>
+          <a id="openTabLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">New Tab &#8599;</a>
+        </div>
+      </div>
+
+      <div class="viewer-stage">
+        <div id="frameBox" class="frame-container">
+          <iframe id="moduleFrame" title="Blue Cross ODP Module Preview"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= LOCAL FILENAME CONFIGURATION MODAL ================= -->
+<div id="configModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:11px; font-weight:600; color:var(--brand); text-transform:uppercase;">Local Folder Mapping</div>
+        <div style="font-size:15px; font-weight:700; color:var(--text-primary);">Configure Your Downloaded HTML Filenames</div>
+      </div>
+      <button type="button" onclick="closeFileConfig()" style="background:none; border:none; font-size:20px; color:var(--text-muted); cursor:pointer;">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <p style="font-size:12px; color:var(--text-secondary); margin-bottom:14px;">
+        Match each module below to the exact HTML filename saved in your local folder. Use a 1-click preset or edit any filename directly.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-secondary" onclick="applyPreset('standard')">Preset: Standard Names (BlueCross_ODP_Module*.html)</button>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="applyPreset('short')">Preset: Short Names (Module 1.html ... Module 9.html)</button>
+      </div>
+      <div id="configRows"></div>
+    </div>
+
+    <div class="modal-footer">
+      <span style="font-size:11.5px; color:var(--text-muted);">Saved automatically in your browser.</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" onclick="closeFileConfig()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveFileConfig()">Save Filename Mapping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const DEFAULT_FILES_STANDARD = {
+    M1: 'Module 1 - Core Platform, Access & Shared-Device Screens.html',
+    M2: 'Module 2 - Master Data & System Administration Screens.html',
+    M3: 'Module 3 - Production, Packaging & E-Log Screens.html',
+    M4: 'Module 4 - Cleanroom Environmental & Utility Monitoring Screens.html',
+    M5: 'Module 5 - Stores, Dispensing and WIP Quarantine Screens.html',
+    M6: 'Module 6 - Engineering, Calibration, AMC & Weighing Balance Screens.html',
+    M7: 'Module 7 - Quality Assurance, IPQA, SOPs & Governance Screens.html',
+    M8: 'Module 8 - Environment, Health & Safety (EHS) Screens.html',
+    M9: 'Module 9 - Analytics, MIS & Management Dashboard Screens.html'
+  };
+
+  const DEFAULT_FILES_SHORT = {
+    M1: 'Module 1.html',
+    M2: 'Module 2.html',
+    M3: 'Module 3.html',
+    M4: 'Module 4.html',
+    M5: 'Module 5.html',
+    M6: 'Module 6.html',
+    M7: 'Module 7.html',
+    M8: 'Module 8.html',
+    M9: 'Module 9.html'
+  };
+
+  const MODULES = [
+    {
+      id: 'M1',
+      code: 'MOD 01',
+      title: 'Core Platform, Access & Shared Devices',
+      screens: 7,
+      group: 'GOVERNANCE',
+      badge: 'Shared Foundation',
+      badgeCls: 'badge-info',
+      desc: 'Individual cGMP login on shared shop-floor tablets, 21 CFR Part 11 E-Signature modal, pending queues, shift monitor, alerts, global search, and immutable audit trail.',
+      highlights: ['User Login & Quick-Switch', 'E-Signature Modal', 'Role Workspace', 'Active Shift Monitor', 'Alerts Center', 'Global Search', 'Immutable Audit Trail']
+    },
+    {
+      id: 'M2',
+      code: 'MOD 02',
+      title: 'Master Data & System Administration',
+      screens: 13,
+      group: 'GOVERNANCE',
+      badge: 'Template Engine',
+      badgeCls: 'badge-info',
+      desc: 'Plant/cubicle limits, RBAC, shifts, standalone Product/BMR & Material masters, equipment, tiered weighing balances, 24 sieve/screen sizes, drains, vendors, workflows & template builder.',
+      highlights: ['Plant & Cubicle Limits', 'RBAC Master', 'Weighing Balance Master', 'Sieve/Screen Master', 'Drain & Disinfectant Master', 'Workflow Matrix', 'Template Builder']
+    },
+    {
+      id: 'M3',
+      code: 'MOD 03',
+      title: 'Production, Packaging & E-Logs',
+      screens: 19,
+      group: 'CONFIRMED',
+      badge: '16 Confirmed + 3 Pending',
+      badgeCls: 'badge-ok',
+      desc: 'Granulation, Compression & Coating matrices, standalone instruments, weekly Sieve/Screen inspections, Scoop gate, multi-frequency Housekeeping, Pharma Drains, Packaging & Line Clearance.',
+      highlights: ['Granulation/Comp/Coating (#03–05)', 'Moisture/IR/Combo/FLP (#06–09)', 'Sieves, Screens & Scoop (#11–14)', 'Housekeeping & Drains (#15–18)', 'Line Clearance & Qualification']
+    },
+    {
+      id: 'M4',
+      code: 'MOD 04',
+      title: 'Cleanroom Environmental & Utilities',
+      screens: 4,
+      group: 'CONFIRMED',
+      badge: 'All 4 Confirmed',
+      badgeCls: 'badge-ok',
+      desc: 'Purified Water daily checks, AM/PM Temp/%RH/PD logs, standalone twice-daily Air PD with NA support, and Dynamic Pass Box Magnehelic + 4,500–5,000 hr UV burning hours tracker.',
+      highlights: ['Purified Water Checks (#23)', 'Daily Temp/%RH/PD (#24)', 'Standalone Air PD (#25)', 'Dynamic Pass Box & UV (#26)']
+    },
+    {
+      id: 'M5',
+      code: 'MOD 05',
+      title: 'Stores, Dispensing & WIP Quarantine',
+      screens: 8,
+      group: 'CONFIRMED',
+      badge: '4 Confirmed + 4 Pending',
+      badgeCls: 'badge-ok',
+      desc: 'Barcode/QR scan verification, digital material dispensing, thermal dispense label preview, batch genealogy explorer, and all 4 confirmed RM Staging & WIP Quarantine registers.',
+      highlights: ['QR Scan & Dispensing', 'Thermal Label Preview', 'Batch Traceability', 'RM Staging (#19)', 'Granules/Coated/Packing Quar. (#20–22)']
+    },
+    {
+      id: 'M6',
+      code: 'MOD 06',
+      title: 'Engineering, Calibration, AMC & Balances',
+      screens: 7,
+      group: 'CONFIRMED',
+      badge: '2 Confirmed + 5 Pending',
+      badgeCls: 'badge-ok',
+      desc: 'Daily Zero-Error & 3-point weighing balance verification, 7-point periodic balance calibration, engineering job cards, downtime closure, general calibration tracker, AMCs & vendor audits.',
+      highlights: ['Daily Balance Check (#01)', '7-Pt Balance Calibration (#02)', 'Engineering Job Cards', 'Downtime Closure', 'AMC & Vendor Audits']
+    },
+    {
+      id: 'M7',
+      code: 'MOD 07',
+      title: 'Quality Assurance, IPQA, SOPs & Governance',
+      screens: 9,
+      group: 'CONFIRMED',
+      badge: 'Format #10 + QMS',
+      badgeCls: 'badge-ok',
+      desc: 'IPQA Testing Equipment Log (Hardness/DT/Friability), centralized HOD & QA e-signature queues, auto-triggered Deviations & CAPA closure, controlled SOP revisions, and document vault.',
+      highlights: ['IPQA Equipment Log (#10)', 'Pending HOD Queue', 'Pending QA Queue', 'Deviations & CAPA', 'SOP Control & Document Vault']
+    },
+    {
+      id: 'M8',
+      code: 'MOD 08',
+      title: 'Environment, Health & Safety (EHS)',
+      screens: 6,
+      group: 'GOVERNANCE',
+      badge: 'Factory Act / MFR 1963',
+      badgeCls: 'badge-warn',
+      desc: 'Incident & near-miss reporting, CAPA investigation, Job Safety Analysis (JSA) with risk matrix, Scope 1 & 2 CO₂ emissions calculator, statutory calendar, and compliance reports.',
+      highlights: ['Incident Reporting', 'Investigation & CAPA', 'Job Safety Analysis (JSA)', 'CO₂ Emissions Tracker', 'Statutory Calendar', 'EHS Reports']
+    },
+    {
+      id: 'M9',
+      code: 'MOD 09',
+      title: 'Analytics, MIS & Management Dashboards',
+      screens: 8,
+      group: 'GOVERNANCE',
+      badge: 'Executive MIS',
+      badgeCls: 'badge-info',
+      desc: 'Executive compliance overview, production yield/losses, downtime & changeover Pareto, shift utilization, cleanroom/UV/balance excursions, WIP ageing, quality trends & PDF/Excel MIS export.',
+      highlights: ['Executive Compliance', 'Production Performance', 'Downtime & Changeover', 'Cleanroom & UV Tracker', 'WIP Ageing', 'MIS Report Generator']
+    }
+  ];
+
+  const TOURS = [
+    {
+      id: 'exec_walkthrough',
+      name: 'Executive Client Walkthrough',
+      badge: '5 Modules',
+      desc: 'Hook management with Executive MIS, then walk Core Access, Production E-Logs, Cleanroom/UV & QA Queues.',
+      ids: ['M9', 'M1', 'M3', 'M4', 'M7']
+    },
+    {
+      id: 'shopfloor_tour',
+      name: 'Shop-Floor & 26 Log Books',
+      badge: '4 Modules',
+      desc: 'End-to-end Tablet Mfg floor demo covering all 26 confirmed log books across Production, Utilities, WIP & Balances.',
+      ids: ['M3', 'M4', 'M5', 'M6']
+    },
+    {
+      id: 'qa_compliance_tour',
+      name: 'QA, Governance & EHS Tour',
+      badge: '4 Modules',
+      desc: 'E-Signatures, Immutable Audit Trail, HOD/QA Sign-Off Queues, Deviations/CAPA, SOPs & MFR 1963 Statutory EHS.',
+      ids: ['M1', 'M7', 'M8', 'M9']
+    },
+    {
+      id: 'full_9_modules',
+      name: 'Complete 9-Module Suite',
+      badge: 'All 81 Screens',
+      desc: 'Step sequentially through every single module from Core Platform (M1) through Management MIS (M9).',
+      ids: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9']
+    }
+  ];
+
+  let fileMap = loadSavedFileMap();
+  let currentMode = 'portal';
+  let activeModuleId = 'M1';
+  let activeTour = null;
+
+  function loadSavedFileMap() {
+    try {
+      const raw = localStorage.getItem('bcl_odp_filemap');
+      if (raw) return Object.assign({}, DEFAULT_FILES_STANDARD, JSON.parse(raw));
+    } catch (_) {}
+    return Object.assign({}, DEFAULT_FILES_STANDARD);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._t);
+    window._t = setTimeout(() => t.classList.remove('show'), 3800);
+  }
+
+  /* ================= SIDEBAR & TOURS ================= */
+  function renderSidebar() {
+    const nav = document.getElementById('sidebarNav');
+    nav.innerHTML = `
+      <div class="nav-group-title">Overview</div>
+      <button type="button" class="nav-btn ${currentMode === 'portal' ? 'active' : ''}" onclick="setMode('portal')">
+        <span class="nav-left"><span class="nav-idx">00</span><span class="nav-text">Module Directory</span></span>
+        <span class="nav-pill">81</span>
+      </button>
+      <div class="nav-group-title">Phase 1 Modules (9)</div>
+      ${MODULES.map((m, idx) => `
+        <button type="button" class="nav-btn ${currentMode === 'viewer' && activeModuleId === m.id ? 'active' : ''}" onclick="openModule('${m.id}')" title="${m.title}">
+          <span class="nav-left">
+            <span class="nav-idx">0${idx + 1}</span>
+            <span class="nav-text">${m.title}</span>
+          </span>
+          <span class="nav-pill">${m.screens}</span>
+        </button>
+      `).join('')}
+    `;
+  }
+
+  function renderTours() {
+    document.getElementById('toursGrid').innerHTML = TOURS.map(t => `
+      <button type="button" class="tour-card" onclick="startTour('${t.id}')">
+        <div>
+          <div class="tour-top">
+            <span class="tour-name">${t.name}</span>
+            <span class="badge badge-info">${t.badge}</span>
+          </div>
+          <div class="tour-desc" style="margin-top:6px;">${t.desc}</div>
+        </div>
+        <div class="tour-cta">Start Walkthrough &rarr;</div>
+      </button>
+    `).join('');
+  }
+
+  /* ================= MODULE DIRECTORY CARDS ================= */
+  function renderModuleCards() {
+    const q = (document.getElementById('searchBox').value || '').toLowerCase();
+    const grp = document.getElementById('statusFilter').value;
+
+    const filtered = MODULES.filter(m => {
+      const mGrp = grp === 'ALL' || m.group === grp;
+      const mQ = !q ||
+        m.title.toLowerCase().includes(q) ||
+        m.desc.toLowerCase().includes(q) ||
+        m.code.toLowerCase().includes(q) ||
+        m.highlights.some(h => h.toLowerCase().includes(q)) ||
+        (fileMap[m.id] || '').toLowerCase().includes(q);
+      return mGrp && mQ;
+    });
+
+    document.getElementById('matchCount').textContent = `Showing ${filtered.length} of ${MODULES.length} Modules`;
+
+    const grid = document.getElementById('modulesGrid');
+    if (!filtered.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; border:1px solid var(--border); border-radius:12px; padding:32px; text-align:center; color:var(--text-muted);">No modules or screens match your search.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(m => `
+      <div class="mod-card">
+        <div class="mod-card-body">
+          <div class="mod-head-row">
+            <span class="mod-code">${m.code} &bull; ${m.screens} Screens</span>
+            <span class="badge ${m.badgeCls}">${m.badge}</span>
+          </div>
+          <div class="mod-title">${m.title}</div>
+          <div class="mod-desc">${m.desc}</div>
+          <div class="screen-chips">
+            ${m.highlights.map(h => `<span class="screen-chip">${h}</span>`).join('')}
+          </div>
+          <div class="mod-file-hint" title="${fileMap[m.id]}">File: ${fileMap[m.id]}</div>
+        </div>
+        <div class="mod-card-foot">
+          <button type="button" class="btn btn-sm btn-primary" onclick="openModule('${m.id}')">Open Live Preview</button>
+          <a href="./${encodeURI(fileMap[m.id])}" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">New Tab &#8599;</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function resetSearch() {
+    document.getElementById('searchBox').value = '';
+    document.getElementById('statusFilter').value = 'ALL';
+    renderModuleCards();
+  }
+
+  /* ================= LIVE INTERACTIVE VIEWER ================= */
+  function setMode(mode) {
+    currentMode = mode;
+    const isPortal = mode === 'portal';
+    document.getElementById('portalView').classList.toggle('hidden', !isPortal);
+    document.getElementById('viewerView').classList.toggle('active', !isPortal);
+    document.getElementById('btnModePortal').classList.toggle('active', isPortal);
+    document.getElementById('btnModeViewer').classList.toggle('active', !isPortal);
+
+    if (isPortal) {
+      document.getElementById('topTag').textContent = 'Master Demo Portal';
+      document.getElementById('topTitle').textContent = 'Blue Cross Laboratories — Operational Digitalization Platform (Phase 1)';
+    } else {
+      if (!document.getElementById('moduleFrame').getAttribute('src')) {
+        loadModuleInViewer(activeModuleId);
+      } else {
+        updateViewerHeader();
+      }
+    }
+    renderSidebar();
+  }
+
+  function startTour(tourId) {
+    activeTour = TOURS.find(t => t.id === tourId) || null;
+    if (!activeTour) return;
+    setMode('viewer');
+    loadModuleInViewer(activeTour.ids[0]);
+    showToast(`Started "${activeTour.name}". Use Prev / Next (or Alt+Arrows) to step through modules.`);
+  }
+
+  function openModule(modId) {
+    if (activeTour && !activeTour.ids.includes(modId)) activeTour = null;
+    setMode('viewer');
+    loadModuleInViewer(modId);
+  }
+
+  function loadModuleInViewer(modId) {
+    const mod = MODULES.find(m => m.id === modId) || MODULES[0];
+    activeModuleId = mod.id;
+    const targetFile = fileMap[mod.id] || DEFAULT_FILES_STANDARD[mod.id];
+
+    document.getElementById('moduleFrame').src = './' + encodeURI(targetFile);
+    document.getElementById('openTabLink').href = './' + encodeURI(targetFile);
+    updateViewerHeader();
+    renderSidebar();
+  }
+
+  function updateViewerHeader() {
+    const mod = MODULES.find(m => m.id === activeModuleId) || MODULES[0];
+    document.getElementById('topTag').textContent = `${mod.code} • ${mod.screens} Screens`;
+    document.getElementById('topTitle').textContent = mod.title;
+
+    const sel = document.getElementById('viewerSelect');
+    const list = activeTour
+      ? activeTour.ids.map(id => MODULES.find(m => m.id === id)).filter(Boolean)
+      : MODULES;
+    sel.innerHTML = list.map(m => `<option value="${m.id}">${m.code} — ${m.title} (${m.screens} Screens)</option>`).join('');
+    sel.value = activeModuleId;
+
+    const pill = document.getElementById('tourPill');
+    if (activeTour && activeTour.ids.includes(activeModuleId)) {
+      const pos = activeTour.ids.indexOf(activeModuleId) + 1;
+      pill.textContent = `${activeTour.name}: ${pos}/${activeTour.ids.length}`;
+      pill.style.display = 'inline-flex';
+    } else {
+      pill.style.display = 'none';
+    }
+  }
+
+  function stepModule(dir) {
+    const list = activeTour ? activeTour.ids : MODULES.map(m => m.id);
+    const cur = Math.max(0, list.indexOf(activeModuleId));
+    const next = (cur + dir + list.length) % list.length;
+    loadModuleInViewer(list[next]);
+  }
+
+  function setViewport(vp) {
+    const box = document.getElementById('frameBox');
+    box.style.width = vp === 'tablet' ? '1024px' : '100%';
+    document.querySelectorAll('[data-vp]').forEach(b => b.classList.toggle('active', b.dataset.vp === vp));
+  }
+
+  window.addEventListener('keydown', e => {
+    if (currentMode !== 'viewer') return;
+    if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); stepModule(1); }
+    if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); stepModule(-1); }
+  });
+
+  /* ================= FILENAME CONFIGURATION MODAL ================= */
+  function openFileConfig() {
+    const container = document.getElementById('configRows');
+    container.innerHTML = MODULES.map(m => `
+      <div class="map-row">
+        <label class="map-label" for="cfg_${m.id}">${m.code}: ${m.title.split('&')[0].trim()}</label>
+        <input id="cfg_${m.id}" type="text" class="input mono" value="${fileMap[m.id]}" />
+      </div>
+    `).join('');
+    document.getElementById('configModal').classList.add('open');
+  }
+
+  function closeFileConfig() {
+    document.getElementById('configModal').classList.remove('open');
+  }
+
+  function applyPreset(kind) {
+    const src = kind === 'short' ? DEFAULT_FILES_SHORT : DEFAULT_FILES_STANDARD;
+    MODULES.forEach(m => {
+      const el = document.getElementById('cfg_' + m.id);
+      if (el) el.value = src[m.id];
+    });
+    showToast(kind === 'short' ? 'Loaded short filenames (Module 1.html ... Module 9.html). Click Save.' : 'Loaded standard filenames. Click Save.');
+  }
+
+  function saveFileConfig() {
+    const next = {};
+    MODULES.forEach(m => {
+      const val = (document.getElementById('cfg_' + m.id).value || '').trim();
+      next[m.id] = val || DEFAULT_FILES_STANDARD[m.id];
+    });
+    fileMap = next;
+    try { localStorage.setItem('bcl_odp_filemap', JSON.stringify(fileMap)); } catch (_) {}
+    closeFileConfig();
+    renderModuleCards();
+    if (currentMode === 'viewer') loadModuleInViewer(activeModuleId);
+    showToast('Local filename mapping saved.');
+  }
+
+  // Initial Render
+  renderSidebar();
+  renderTours();
+  renderModuleCards();
+</script>
+</body>
+</html>
