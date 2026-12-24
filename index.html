@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedEquip CRM — Complete 58-Screen Interactive Prototype | Nexera Hi-Tech Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          boxShadow: {
+            'xs': '0 1px 2px 0 rgba(15, 23, 42, 0.04)',
+            'frame': '0 16px 40px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #sidebar {
+      transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #sidebar.collapsed {
+      width: 72px;
+    }
+    #sidebar.collapsed .sb-hide {
+      display: none;
+    }
+    #sidebar.collapsed .sb-center {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    #previewFrameWrap {
+      transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+
+  <!-- ====================================================================== -->
+  <!-- COLLAPSIBLE 11-MODULE SIDEBAR                                          -->
+  <!-- ====================================================================== -->
+  <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col flex-shrink-0 sticky top-0 h-screen z-30">
+    <!-- Brand & Collapse Toggle -->
+    <div class="h-16 px-4 border-b border-slate-200 flex items-center justify-between gap-2 flex-shrink-0 sb-center">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-xs flex-shrink-0">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div class="leading-tight sb-hide">
+          <div class="text-sm font-semibold text-slate-900 tracking-tight whitespace-nowrap">MedEquip CRM</div>
+          <div class="text-[11px] text-slate-500 whitespace-nowrap">58-Screen Prototype Hub</div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="toggleSidebar()"
+        title="Collapse sidebar"
+        class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition flex-shrink-0"
+      >
+        <svg id="collapseIcon" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="15 9 12 12 15 15"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- All 11 Modules Navigation -->
+    <nav id="moduleNav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1"></nav>
+
+    <!-- Bottom Workspace Info & Demo State Reset -->
+    <div class="p-3 border-t border-slate-200 flex-shrink-0 space-y-2">
+      <button type="button" onclick="resetDemoState()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-600 transition sb-hide">
+        Reset Shared Branch / Demo State
+      </button>
+      <div class="flex items-center gap-2.5 p-1.5 rounded-lg sb-center">
+        <div class="w-7 h-7 rounded-lg bg-slate-900 text-white text-[11px] font-semibold flex items-center justify-center flex-shrink-0">MD</div>
+        <div class="min-w-0 flex-1 sb-hide">
+          <div class="text-xs font-semibold text-slate-900 whitespace-nowrap">MedTech Diagnostics</div>
+          <div class="text-[10px] text-slate-500 whitespace-nowrap">Nexera Hi-Tech Solutions</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ====================================================================== -->
+  <!-- MAIN COLUMN: STICKY TOP BAR + DIRECTORY / LIVE STAGE                   -->
+  <!-- ====================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Sticky Top Bar (h-16) -->
+    <header class="h-16 bg-white border-b border-slate-200 px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <h1 id="topHeading" class="text-lg font-semibold text-slate-900 tracking-tight truncate">Complete 58-Screen Prototype</h1>
+        <span id="topCountPill" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 whitespace-nowrap">58 Screens</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <!-- Mode Toggle -->
+        <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+          <button type="button" id="modeBtnGrid" onclick="setMode('directory')" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-xs transition">
+            Directory Grid
+          </button>
+          <button type="button" id="modeBtnViewer" onclick="setMode('viewer')" class="px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+            Live Prototype
+          </button>
+        </div>
+
+        <button type="button" onclick="startTour('full_e2e')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-medium text-white shadow-xs transition hidden sm:inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Full Lifecycle Tour</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================================================================== -->
+    <!-- MODE 1: DIRECTORY GRID & GUIDED ROLE WALKTHROUGHS                    -->
+    <!-- ==================================================================== -->
+    <main id="directoryView" class="flex-1 px-6 lg:px-8 py-6">
+      <div class="max-w-7xl mx-auto space-y-6">
+
+        <!-- Live Wiring Status & Server Banner -->
+        <div id="protocolBanner" class="bg-white border border-slate-200 rounded-xl px-5 py-3.5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600"></div>
+
+        <!-- Guided Role-Based Walkthroughs -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Guided End-to-End Walkthroughs (Every In-Screen Link Is Live)</h2>
+          </div>
+          <div id="toursGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
+            <div class="relative w-full sm:w-80">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="searchInput" type="text" oninput="renderDirectory()" placeholder="Search ID (M8-05), screen title, role, or capability..." class="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15" />
+            </div>
+
+            <select id="platformFilter" onchange="renderDirectory()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-blue-600 focus:outline-none">
+              <option value="ALL">All Form Factors</option>
+              <option value="Web">Desktop / Tablet Web</option>
+              <option value="Mobile">Mobile Field App</option>
+              <option value="Public">Public QR / Partner Portal</option>
+            </select>
+
+            <select id="roleFilter" onchange="renderDirectory()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus:border-blue-600 focus:outline-none">
+              <option value="ALL">All User Roles</option>
+              <option value="Director">Director / Executive</option>
+              <option value="Sales">Sales &amp; Tenders</option>
+              <option value="Service">Service Head &amp; Coordinator</option>
+              <option value="Engineer">Field Service Engineer</option>
+              <option value="Admin">Tenant Admin &amp; Accounts</option>
+              <option value="External">Hospital User / Dealer Partner</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="resetFilters()" class="text-xs font-medium text-slate-500 hover:text-slate-900 transition">Reset</button>
+        </div>
+
+        <!-- 11-Module Screen Cards Container -->
+        <div id="modulesContainer" class="space-y-8"></div>
+      </div>
+    </main>
+
+    <!-- ==================================================================== -->
+    <!-- MODE 2: LIVE INTERACTIVE PROTOTYPE STAGE (BIDIRECTIONAL ROUTING)     -->
+    <!-- ==================================================================== -->
+    <section id="viewerMode" class="hidden flex-1 flex flex-col min-h-0 bg-slate-200/70">
+      <div class="bg-white border-b border-slate-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <button type="button" onclick="setMode('directory')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition whitespace-nowrap">
+            &larr; Directory
+          </button>
+
+          <span id="tourBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 whitespace-nowrap"></span>
+
+          <select id="viewerScreenSelect" onchange="loadScreenById(this.value)" class="max-w-lg flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none truncate"></select>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <!-- Responsive Viewport Switcher -->
+          <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px]">
+            <button type="button" data-vp="desktop" onclick="setViewport('desktop')" class="vp-btn px-2.5 py-1 rounded-md font-semibold bg-white text-blue-700 shadow-xs transition">Desktop</button>
+            <button type="button" data-vp="tablet" onclick="setViewport('tablet')" class="vp-btn px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">Tablet</button>
+            <button type="button" data-vp="mobile" onclick="setViewport('mobile')" class="vp-btn px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">Mobile</button>
+          </div>
+
+          <div class="h-5 w-px bg-slate-200"></div>
+
+          <button type="button" onclick="stepViewer(-1)" title="Previous screen (Alt+Left)" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Prev</button>
+          <button type="button" onclick="stepViewer(1)" title="Next screen (Alt+Right)" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-medium text-white shadow-xs transition">Next &rarr;</button>
+
+          <a id="viewerExternalLink" href="#" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition inline-flex items-center gap-1" title="Open standalone in new tab">
+            <span>New Tab</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex-1 p-3 sm:p-4 flex justify-center overflow-auto">
+        <div id="previewFrameWrap" class="w-full h-[calc(100vh-146px)] bg-white rounded-xl shadow-frame overflow-hidden flex flex-col">
+          <iframe id="prototypeFrame" title="MedEquip CRM Live Screen" class="w-full h-full border-0 bg-white"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const MODULES = [
+  {
+    "id": "ALL",
+    "label": "All 11 Modules"
+  },
+  {
+    "id": "M1",
+    "label": "M1 \u2022 Auth, Admin & Compliance"
+  },
+  {
+    "id": "M2",
+    "label": "M2 \u2022 Hospitals, Labs & Dealers"
+  },
+  {
+    "id": "M3",
+    "label": "M3 \u2022 Leads, Field Visits & Demos"
+  },
+  {
+    "id": "M4",
+    "label": "M4 \u2022 Opportunities, Quotes & Orders"
+  },
+  {
+    "id": "M5",
+    "label": "M5 \u2022 Tenders, Compliance & EMD/BG"
+  },
+  {
+    "id": "M6",
+    "label": "M6 \u2022 Installations & Installed Base"
+  },
+  {
+    "id": "M7",
+    "label": "M7 \u2022 Warranty, AMC/CMC & Renewals"
+  },
+  {
+    "id": "M8",
+    "label": "M8 \u2022 Service Helpdesk & Mobile FSR"
+  },
+  {
+    "id": "M9",
+    "label": "M9 \u2022 Executive Analytics & MIS"
+  },
+  {
+    "id": "I1",
+    "label": "I1 \u2022 ERP & Comms Integrations"
+  },
+  {
+    "id": "D1",
+    "label": "D1 \u2022 Sub-Distributor Dealer Portal"
+  }
+];
+    const SCREENS = [
+  {
+    "id": "M1-01",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-01.html",
+    "title": "Sign In, MFA & Password Reset",
+    "platform": "Web",
+    "role": "All",
+    "roleLabel": "All Roles",
+    "desc": "Workspace subdomain login, 6-digit MFA verification, SSO, and 2-step password recovery."
+  },
+  {
+    "id": "M1-02",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-02.html",
+    "title": "Organization & Branch Settings",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Tenant Admin",
+    "desc": "India GST & GCC VAT branch profiles, numbering series, fiscal year, and SLA holiday calendar."
+  },
+  {
+    "id": "M1-03",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-03.html",
+    "title": "Users, Roles & Territories",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Tenant Admin",
+    "desc": "RBAC permission matrix, territory mapping, and OEM-certified field engineer skill profiles."
+  },
+  {
+    "id": "M1-04",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-04.html",
+    "title": "Products, Modalities & OEM Catalog",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Admin, Product Mgr",
+    "desc": "Master medical equipment catalog, OEM principals, HSN/SAC codes, pricing, and spare parts."
+  },
+  {
+    "id": "M1-05",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-05.html",
+    "title": "Regulatory & Compliance Vault",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Admin, Tender Mgr",
+    "desc": "CDSCO MD-14/15, AERB type approvals, ISO 13485 certificates, and OEM MAFs with expiry watch."
+  },
+  {
+    "id": "M1-06",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-06.html",
+    "title": "Approvals, SLAs & Document Templates",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Tenant Admin, Dir.",
+    "desc": "Discount approval tiers (>10% Mgr, >15% Dir), priority SLA timers, and branded PDF templates."
+  },
+  {
+    "id": "M1-07",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-07.html",
+    "title": "Global Search & Notification Center",
+    "platform": "Web",
+    "role": "All",
+    "roleLabel": "All Internal Roles",
+    "desc": "Cross-module search across hospitals, serials, quotes, and tickets with alert snooze & digests."
+  },
+  {
+    "id": "M1-08",
+    "module": "M1",
+    "path": "Screens/Module 1/M1-08.html",
+    "title": "Security & Compliance Audit Trail",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Tenant Admin, Auditor",
+    "desc": "Immutable audit log of discount approvals, digital signatures, SLA pauses, and ERP syncs."
+  },
+  {
+    "id": "M2-01",
+    "module": "M2",
+    "path": "Screens/Module 2/M2-01.html",
+    "title": "Hospitals & Labs Directory",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales, Service, Admin",
+    "desc": "Master account register of multi-specialty hospitals, diagnostic chains, and government institutes."
+  },
+  {
+    "id": "M2-02",
+    "module": "M2",
+    "path": "Screens/Module 2/M2-02.html",
+    "title": "Hospital Account 360\u00b0",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales, Service, Dir.",
+    "desc": "Unified hospital dossier linking departments, stakeholders, installed fleet, contracts, and tickets."
+  },
+  {
+    "id": "M2-03",
+    "module": "M2",
+    "path": "Screens/Module 2/M2-03.html",
+    "title": "Departments & Stakeholder Influence Map",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Sales Mgr",
+    "desc": "Departmental org chart mapping HODs, biomedical heads, purchase officers, and clinical champions."
+  },
+  {
+    "id": "M2-04",
+    "module": "M2",
+    "path": "Screens/Module 2/M2-04.html",
+    "title": "Competitor Installed Equipment Tracker",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Sales Mgr",
+    "desc": "Tracks rival OEM machines at hospital sites with aging replacement windows and lead spawning."
+  },
+  {
+    "id": "M2-05",
+    "module": "M2",
+    "path": "Screens/Module 2/M2-05.html",
+    "title": "Dealers & 90-Day Channel Locks",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Channel Mgr, Admin",
+    "desc": "Sub-distributor directory, territory allocations, 90-day deal protection locks, and conflict checks."
+  },
+  {
+    "id": "M3-01",
+    "module": "M3",
+    "path": "Screens/Module 3/M3-01.html",
+    "title": "Leads & Enquiries Inbox",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Inside Sales",
+    "desc": "Multi-channel enquiry inbox with 24h response SLA badges, OEM lead import, and quick qualification."
+  },
+  {
+    "id": "M3-02",
+    "module": "M3",
+    "path": "Screens/Module 3/M3-02.html",
+    "title": "Lead Detail & Conversion",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Sales Mgr",
+    "desc": "Enquiry qualification checklist, follow-up reminders, and one-click Convert to Opportunity + Demo."
+  },
+  {
+    "id": "M3-03",
+    "module": "M3",
+    "path": "Screens/Module 3/M3-03.html",
+    "title": "Field Sales Beat Plan & Visits",
+    "platform": "Mobile",
+    "role": "Sales",
+    "roleLabel": "Field Sales Rep",
+    "desc": "Daily hospital beat planner with GPS check-in, visit outcomes, and mandatory Next Action Dates."
+  },
+  {
+    "id": "M3-04",
+    "module": "M3",
+    "path": "Screens/Module 3/M3-04.html",
+    "title": "Field Visit Monitoring & Territory Map",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Manager",
+    "desc": "Manager live view of rep hospital check-ins, coverage heat map, and overdue Tier-A accounts."
+  },
+  {
+    "id": "M3-05",
+    "module": "M3",
+    "path": "Screens/Module 3/M3-05.html",
+    "title": "Demo & Loaner Equipment Pool",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Mgr, Logistics",
+    "desc": "Serialized pool of demo units tracking availability, branch location, calibration, and insurance."
+  },
+  {
+    "id": "M3-06",
+    "module": "M3",
+    "path": "Screens/Module 3/M3-06.html",
+    "title": "Demo Booking & Approvals Calendar",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Sales Mgr",
+    "desc": "Conflict-free demo calendar with 3-day transit/calibration buffer and non-billable challan PDF."
+  },
+  {
+    "id": "M3-07",
+    "module": "M3",
+    "path": "Screens/Module 3/M3-07.html",
+    "title": "Clinical Demo Evaluation & Return QC",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "App. Specialist, Sales",
+    "desc": "Captures hospital clinician trial feedback, post-return QC inspection, and pool release status."
+  },
+  {
+    "id": "M4-01",
+    "module": "M4",
+    "path": "Screens/Module 4/M4-01.html",
+    "title": "Opportunity Pipeline (Kanban & List)",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Sales Mgr",
+    "desc": "Drag-and-drop capital sales pipeline with weighted forecast, stalled deal alerts, and PO gate."
+  },
+  {
+    "id": "M4-02",
+    "module": "M4",
+    "path": "Screens/Module 4/M4-02.html",
+    "title": "Opportunity Detail & Reagent Commitment",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Sales Mgr",
+    "desc": "Deal 360\u00b0 with reagent-placement TCV/payback calculator, stakeholder sign-offs, and linked quotes."
+  },
+  {
+    "id": "M4-03",
+    "module": "M4",
+    "path": "Screens/Module 4/M4-03.html",
+    "title": "Quotation Builder & Margin Guardrails",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Sales Mgr",
+    "desc": "Multi-line equipment, accessories & CMC configurator with live GST, gross margin, and discount caps."
+  },
+  {
+    "id": "M4-04",
+    "module": "M4",
+    "path": "Screens/Module 4/M4-04.html",
+    "title": "Quotation Preview, Revisions & Share",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Rep, Customer",
+    "desc": "Branded A4 quotation PDF viewer with R1/R2/R3 revision diff and WhatsApp/Email dispatch."
+  },
+  {
+    "id": "M4-05",
+    "module": "M4",
+    "path": "Screens/Module 4/M4-05.html",
+    "title": "Discount & Margin Approvals Queue",
+    "platform": "Web",
+    "role": "Director",
+    "roleLabel": "Sales Mgr, Director",
+    "desc": "Role-based approval queue for >10% and >15% discount exceptions with margin floor validation."
+  },
+  {
+    "id": "M4-06",
+    "module": "M4",
+    "path": "Screens/Module 4/M4-06.html",
+    "title": "Order Won & Service Handover Gate",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales, Accounts, Service",
+    "desc": "Captures Hospital PO/GeM contract PDF, triggers Installation Job creation, and queues ERP sync."
+  },
+  {
+    "id": "M5-01",
+    "module": "M5",
+    "path": "Screens/Module 5/M5-01.html",
+    "title": "Tender Pipeline & Deadline Tracker",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Tender Mgr, Director",
+    "desc": "GeM, CPPP, State Portal & Private RFP tracker with closing countdowns and pre-bid alerts."
+  },
+  {
+    "id": "M5-02",
+    "module": "M5",
+    "path": "Screens/Module 5/M5-02.html",
+    "title": "Tender Detail, Bid/No-Bid & Corrigenda",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Tender Mgr, Director",
+    "desc": "Structured Bid/No-Bid scorecard, corrigendum log with deadline extensions, and eligibility gates."
+  },
+  {
+    "id": "M5-03",
+    "module": "M5",
+    "path": "Screens/Module 5/M5-03.html",
+    "title": "Cover-1 Compliance & OEM MAF Tracker",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Tender Coord., Admin",
+    "desc": "Cover-1 technical document pack checklist synced live with Compliance Vault and OEM MAF requests."
+  },
+  {
+    "id": "M5-04",
+    "module": "M5",
+    "path": "Screens/Module 5/M5-04.html",
+    "title": "EMD & Bank Guarantee Register",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Accounts, Tender Mgr",
+    "desc": "Tracks active EMDs, Performance BGs, HDFC/SBI facility utilization, and overdue refund recovery."
+  },
+  {
+    "id": "M5-05",
+    "module": "M5",
+    "path": "Screens/Module 5/M5-05.html",
+    "title": "Bid Opening, L1/NPV Outcome & Competitor Log",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Tender Mgr, Director",
+    "desc": "Records Cover-1 qualification, Cover-2 L1/L2 commercial bids, 5-year CMC NPV, and rival pricing."
+  },
+  {
+    "id": "M6-01",
+    "module": "M6",
+    "path": "Screens/Module 6/M6-01.html",
+    "title": "Installed Base Asset Register",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service, Sales, Admin",
+    "desc": "Master serialized register of all commissioned machines with coverage status, age, and room."
+  },
+  {
+    "id": "M6-02",
+    "module": "M6",
+    "path": "Screens/Module 6/M6-02.html",
+    "title": "Installed Asset 360\u00b0 & QR Tag",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service, Sales, Eng.",
+    "desc": "Complete machine lifecycle dossier with printable QR service sticker, ICR, PMs, and repair log."
+  },
+  {
+    "id": "M6-03",
+    "module": "M6",
+    "path": "Screens/Module 6/M6-03.html",
+    "title": "Pending Installations & Site Readiness",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Coord., Eng.",
+    "desc": "Pre-installation queue tracking power/UPS, room shielding, AERB readiness, and engineer dispatch."
+  },
+  {
+    "id": "M6-04",
+    "module": "M6",
+    "path": "Screens/Module 6/M6-04.html",
+    "title": "Installation & Commissioning Report (ICR)",
+    "platform": "Web",
+    "role": "Engineer",
+    "roleLabel": "Field Engineer, Hosp.",
+    "desc": "Digital ICR with serial capture, electrical readings, HOD signature pad, and warranty activation."
+  },
+  {
+    "id": "M6-05",
+    "module": "M6",
+    "path": "Screens/Module 6/M6-05.html",
+    "title": "End-User Training & Certificate Preview",
+    "platform": "Web",
+    "role": "Engineer",
+    "roleLabel": "App. Specialist, Eng.",
+    "desc": "Logs trained hospital clinicians/technicians and exports printable End-User Training Certificates."
+  },
+  {
+    "id": "M7-01",
+    "module": "M7",
+    "path": "Screens/Module 7/M7-01.html",
+    "title": "Warranty, AMC & CMC Contracts Register",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Head, Accounts",
+    "desc": "Master contract ledger for Warranties, AMCs, and CMCs with billing cadence and 90-day expiry tags."
+  },
+  {
+    "id": "M7-02",
+    "module": "M7",
+    "path": "Screens/Module 7/M7-02.html",
+    "title": "Contract Builder & SLA Rule Config",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Head, Sales",
+    "desc": "Multi-asset AMC/CMC configurator with SLA response targets, PM frequency, exclusions, and GST."
+  },
+  {
+    "id": "M7-03",
+    "module": "M7",
+    "path": "Screens/Module 7/M7-03.html",
+    "title": "Preventive Maintenance (PM) Master Calendar",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Coordinator",
+    "desc": "Monthly/list PM planner with overdue QA alerts, engineer dispatch, and NABH checklist compliance."
+  },
+  {
+    "id": "M7-04",
+    "module": "M7",
+    "path": "Screens/Module 7/M7-04.html",
+    "title": "90/60/30-Day Renewal Pipeline",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Coord., Sales",
+    "desc": "Kanban & list renewal pipeline tracking auto-alerts, renewal quotes, negotiations, and received POs."
+  },
+  {
+    "id": "M7-05",
+    "module": "M7",
+    "path": "Screens/Module 7/M7-05.html",
+    "title": "Uncovered Installed Base & Leakage Recovery",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Head, Sales",
+    "desc": "Prioritizes out-of-contract units by recoverable ARR, per-call spend, and \u22656-year trade-in plays."
+  },
+  {
+    "id": "M8-01",
+    "module": "M8",
+    "path": "Screens/Module 8/M8-01.html",
+    "title": "Service Helpdesk & Ticket Dispatch",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Coordinator",
+    "desc": "Live breakdown queue, SLA countdown badges, and drag-and-drop OEM skill/zone dispatch board."
+  },
+  {
+    "id": "M8-02",
+    "module": "M8",
+    "path": "Screens/Module 8/M8-02.html",
+    "title": "Ticket Detail, Coverage & Escalation",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Mgr, Coord.",
+    "desc": "Automated coverage check, SLA pause/resume governance, chargeable spare quote approval, and audit log."
+  },
+  {
+    "id": "M8-03",
+    "module": "M8",
+    "path": "Screens/Module 8/M8-03.html",
+    "title": "Public QR Asset Scan & Fault Submission",
+    "platform": "Public",
+    "role": "External",
+    "roleLabel": "Hospital Staff (No Login)",
+    "desc": "No-login mobile QR scan landing page displaying basic machine info to log a breakdown in seconds."
+  },
+  {
+    "id": "M8-04",
+    "module": "M8",
+    "path": "Screens/Module 8/M8-04.html",
+    "title": "Engineer Mobile Home & Offline Sync",
+    "platform": "Mobile",
+    "role": "Engineer",
+    "roleLabel": "Field Engineer",
+    "desc": "Assigned Breakdown/PM/Install mobile queue with offline cache simulator, GPS check-in, and sync outbox."
+  },
+  {
+    "id": "M8-05",
+    "module": "M8",
+    "path": "Screens/Module 8/M8-05.html",
+    "title": "Mobile Ticket Execution & Digital FSR",
+    "platform": "Mobile",
+    "role": "Engineer",
+    "roleLabel": "Field Engineer",
+    "desc": "GPS check-in, error codes, PM/repair checklists, fault photos, hospital digital signature, and CSAT."
+  },
+  {
+    "id": "M8-06",
+    "module": "M8",
+    "path": "Screens/Module 8/M8-06.html",
+    "title": "Mobile Covered vs. Chargeable Spares Logger",
+    "platform": "Mobile",
+    "role": "Engineer",
+    "roleLabel": "Field Engineer",
+    "desc": "Selects van/OEM spares used or needed and auto-flags Covered (\u20b90) vs. Chargeable per contract."
+  },
+  {
+    "id": "M8-07",
+    "module": "M8",
+    "path": "Screens/Module 8/M8-07.html",
+    "title": "Auto-Generated FSR PDF Preview & Share",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Engineer, Coord.",
+    "desc": "Branded print-ready Field Service Report PDF viewer with one-click WhatsApp & Email resend."
+  },
+  {
+    "id": "M9-01",
+    "module": "M9",
+    "path": "Screens/Module 9/M9-01.html",
+    "title": "Executive Lifecycle & Revenue Overview",
+    "platform": "Web",
+    "role": "Director",
+    "roleLabel": "Director, Admin",
+    "desc": "Capital vs. AMC revenue trend, weighted pipeline forecast, installed base split, and renewal leakage."
+  },
+  {
+    "id": "M9-02",
+    "module": "M9",
+    "path": "Screens/Module 9/M9-02.html",
+    "title": "Sales Funnel, Quote Margin & Demo ROI",
+    "platform": "Web",
+    "role": "Sales",
+    "roleLabel": "Sales Dir., Mgr",
+    "desc": "5-stage conversion funnel, rep leaderboard, >10% discount exception audit, and demo pool ROI."
+  },
+  {
+    "id": "M9-03",
+    "module": "M9",
+    "path": "Screens/Module 9/M9-03.html",
+    "title": "Tender Win-Loss & EMD/BG Exposure",
+    "platform": "Web",
+    "role": "Director",
+    "roleLabel": "Director, Tender Mgr",
+    "desc": "Portal win rates (GeM/State/CPPP/Private), Cover-1 disqualification causes, and EMD/BG aging."
+  },
+  {
+    "id": "M9-04",
+    "module": "M9",
+    "path": "Screens/Module 9/M9-04.html",
+    "title": "AMC/CMC Renewal Forecast & Coverage",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Head, Dir.",
+    "desc": "90-day renewal pipeline waves, OEM attach rates, Warranty\u2192AMC conversion, and fleet age report."
+  },
+  {
+    "id": "M9-05",
+    "module": "M9",
+    "path": "Screens/Module 9/M9-05.html",
+    "title": "Field Service SLA, PM Adherence & KPIs",
+    "platform": "Web",
+    "role": "Service",
+    "roleLabel": "Service Head, Mgr",
+    "desc": "Monthly SLA % vs PM %, MTTR, engineer workload scorecard, repeat-failure serials, and CSAT."
+  },
+  {
+    "id": "M9-06",
+    "module": "M9",
+    "path": "Screens/Module 9/M9-06.html",
+    "title": "Custom MIS Report Generator & Scheduler",
+    "platform": "Web",
+    "role": "Director",
+    "roleLabel": "Director, Managers",
+    "desc": "Filtered tabular MIS builder across 5 datasets with real Excel (.csv)/PDF export & email scheduler."
+  },
+  {
+    "id": "I1-01",
+    "module": "I1",
+    "path": "Screens/Integrations/I1-01.html",
+    "title": "Accounting Sync Console (Tally / Zoho)",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Admin, Accounts",
+    "desc": "Tally Prime & Zoho Books sync logs, failed voucher retry, GSTIN ledger mapping, and payment receipts."
+  },
+  {
+    "id": "I1-02",
+    "module": "I1",
+    "path": "Screens/Integrations/I1-02.html",
+    "title": "WhatsApp, SMTP & Telephony Setup",
+    "platform": "Web",
+    "role": "Admin",
+    "roleLabel": "Tenant Admin",
+    "desc": "API keys/webhooks, CRM event template mapping, live test trigger sandbox, and delivery logs."
+  },
+  {
+    "id": "D1-01",
+    "module": "D1",
+    "path": "Screens/Dealer/D1-01.html",
+    "title": "Dealer Portal \u2014 Lead Registration & Quotes",
+    "platform": "Public",
+    "role": "External",
+    "roleLabel": "Sub-Distributor Partner",
+    "desc": "Lightweight partner portal to register hospital leads (90-day lock) and download hospital-facing quotes."
+  },
+  {
+    "id": "D1-02",
+    "module": "D1",
+    "path": "Screens/Dealer/D1-02.html",
+    "title": "Dealer Portal \u2014 Sold Installed Base & Tickets",
+    "platform": "Public",
+    "role": "External",
+    "roleLabel": "Sub-Distributor Partner",
+    "desc": "View warranty/AMC expiry of dealer-sold serials, request renewal quotes, and raise support tickets."
+  }
+];
+
+    const TOURS = [
+      {
+        id: 'full_e2e',
+        name: 'Full Lifecycle Demo',
+        badge: '12 Key Steps',
+        desc: 'Sign In → Hospital 360 → Lead → Demo → Quote → Tender → ICR → Asset QR → Renewal → Mobile FSR → Executive MIS.',
+        ids: ['M1-01', 'M2-02', 'M3-01', 'M3-06', 'M4-03', 'M5-01', 'M6-04', 'M6-02', 'M7-04', 'M8-03', 'M8-05', 'M9-01']
+      },
+      {
+        id: 'sales_tender',
+        name: 'Sales, Demos & Tenders',
+        badge: '11 Screens',
+        desc: 'Leads, Field Visits, Demo Pool, Opportunity Pipeline, Quote Margin Approvals & GeM Tender L1 Outcomes.',
+        ids: ['M3-01', 'M3-02', 'M3-03', 'M3-05', 'M3-06', 'M4-01', 'M4-03', 'M4-05', 'M4-06', 'M5-01', 'M5-05']
+      },
+      {
+        id: 'field_fsr',
+        name: 'Service Desk & Mobile FSR',
+        badge: '7 Screens',
+        desc: 'Public QR fault report → Helpdesk dispatch → Ticket SLA pause → Offline mobile FSR & Spares → Signed PDF.',
+        ids: ['M8-03', 'M8-01', 'M8-02', 'M8-04', 'M8-05', 'M8-06', 'M8-07']
+      },
+      {
+        id: 'exec_partner',
+        name: 'Executive MIS, ERP & Dealer',
+        badge: '10 Screens',
+        desc: 'All 6 Executive & MIS dashboards, Tally/Zoho sync, WhatsApp/SMTP setup, and Dealer Partner Portal.',
+        ids: ['M9-01', 'M9-02', 'M9-03', 'M9-04', 'M9-05', 'M9-06', 'I1-01', 'I1-02', 'D1-01', 'D1-02']
+      }
+    ];
+
+    let activeModule = 'ALL';
+    let currentMode = 'directory';
+    let activeTour = null;
+    let activeScreenId = 'M9-01';
+
+    // ==================== SHELL & PROTOCOL BANNER ====================
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+      document.getElementById('collapseIcon').classList.toggle('rotate-180');
+    }
+
+    function renderProtocolBanner() {
+      const isHttp = window.location.protocol.startsWith('http');
+      document.getElementById('protocolBanner').innerHTML = isHttp
+        ? `
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Full Prototype Mode Active (${window.location.host})
+            </span>
+            <span>All <strong>58 screens across 11 modules</strong> are live-wired: click any sidebar item, breadcrumb, or CTA inside any screen to navigate seamlessly.</span>
+          </div>
+          <span class="font-mono text-slate-400">Alt+&larr; / Alt+&rarr; to step</span>
+        `
+        : `
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+              58 Screens Live-Wired
+            </span>
+            <span>Opened directly via <code class="font-mono text-slate-800">file://</code> — all navigation works; for cross-screen branch persistence, double-click <strong class="font-mono text-slate-900">start-prototype.bat</strong> (Win) or <strong class="font-mono text-slate-900">start-prototype.sh</strong> (Mac/Linux).</span>
+          </div>
+          <span class="font-mono text-slate-400">58 Screens &bull; 11 Modules</span>
+        `;
+    }
+
+    function renderModuleNav() {
+      document.getElementById('moduleNav').innerHTML = `
+        <div class="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-400 sb-hide">11 Modules (${SCREENS.length})</div>
+        ${MODULES.map(m => {
+          const cnt = m.id === 'ALL' ? SCREENS.length : SCREENS.filter(s => s.module === m.id).length;
+          const on = activeModule === m.id && currentMode === 'directory';
+          return `
+            <button type="button" onclick="selectModule('${m.id}')" title="${m.label}" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs transition sb-center ${on ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-medium'}">
+              <span class="truncate sb-hide">${m.label}</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono flex-shrink-0 ${on ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500'}">${cnt}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function selectModule(modId) {
+      activeModule = modId;
+      setMode('directory');
+      renderModuleNav();
+      renderDirectory();
+    }
+
+    // ==================== GUIDED TOURS ====================
+    function renderTours() {
+      document.getElementById('toursGrid').innerHTML = TOURS.map(t => `
+        <button type="button" onclick="startTour('${t.id}')" class="text-left bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm rounded-xl p-4 shadow-xs transition group flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-900 group-hover:text-blue-700 transition">${t.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 flex-shrink-0">${t.badge}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${t.desc}</p>
+          </div>
+          <div class="text-[11px] font-semibold text-blue-600">Launch Walkthrough &rarr;</div>
+        </button>
+      `).join('');
+    }
+
+    function startTour(tourId) {
+      activeTour = TOURS.find(t => t.id === tourId) || null;
+      if (!activeTour) return;
+      setMode('viewer');
+      loadScreenById(activeTour.ids[0]);
+      showToast(`Started "${activeTour.name}" (${activeTour.ids.length} screens).`, 'info');
+    }
+
+    // ==================== DIRECTORY GRID ====================
+    function resetFilters() {
+      activeModule = 'ALL';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('platformFilter').value = 'ALL';
+      document.getElementById('roleFilter').value = 'ALL';
+      renderModuleNav();
+      renderDirectory();
+    }
+
+    function platformBadge(p) {
+      if (p === 'Mobile') return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700">Mobile App</span>`;
+      if (p === 'Public') return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">Portal / QR</span>`;
+      return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">Web App</span>`;
+    }
+
+    function renderDirectory() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const pf = document.getElementById('platformFilter').value;
+      const rf = document.getElementById('roleFilter').value;
+
+      const filtered = SCREENS.filter(s => {
+        const mMod = activeModule === 'ALL' || s.module === activeModule;
+        const mPlat = pf === 'ALL' || s.platform === pf;
+        const mRole = rf === 'ALL' || s.role === rf || s.role === 'All';
+        const mQ = !q || s.id.toLowerCase().includes(q) || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.roleLabel.toLowerCase().includes(q);
+        return mMod && mPlat && mRole && mQ;
+      });
+
+      document.getElementById('topHeading').textContent = 'Complete 58-Screen Prototype';
+      document.getElementById('topCountPill').textContent = `${filtered.length} of ${SCREENS.length} Screens`;
+
+      const container = document.getElementById('modulesContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">No screens match your current search or filter criteria.</div>`;
+        return;
+      }
+
+      const groups = MODULES.filter(m => m.id !== 'ALL').map(m => ({
+        mod: m,
+        items: filtered.filter(s => s.module === m.id)
+      })).filter(g => g.items.length > 0);
+
+      container.innerHTML = groups.map(g => `
+        <section class="space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <h2 class="text-sm font-semibold text-slate-900">${g.mod.label}</h2>
+            <span class="text-xs font-mono text-slate-400">${g.items.length} screen${g.items.length === 1 ? '' : 's'}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${g.items.map(s => `
+              <div class="bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-5 shadow-xs hover:shadow-sm transition flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">${s.id}</span>
+                      ${platformBadge(s.platform)}
+                    </div>
+                    <span class="text-[11px] text-slate-400 truncate">${s.roleLabel}</span>
+                  </div>
+                  <h3 class="text-sm font-semibold text-slate-900 leading-snug">${s.title}</h3>
+                  <p class="text-xs text-slate-500 leading-relaxed">${s.desc}</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <button type="button" onclick="openSingleInViewer('${s.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-medium text-white shadow-xs transition">
+                    Open Interactive
+                  </button>
+                  <a href="./${s.path}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition inline-flex items-center gap-1">
+                    <span>New Tab</span>
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    // ==================== LIVE PROTOTYPE VIEWER ====================
+    function setMode(mode) {
+      currentMode = mode;
+      const isDir = mode === 'directory';
+      document.getElementById('directoryView').classList.toggle('hidden', !isDir);
+      document.getElementById('viewerMode').classList.toggle('hidden', isDir);
+
+      document.getElementById('modeBtnGrid').className = isDir
+        ? 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-xs transition'
+        : 'px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('modeBtnViewer').className = !isDir
+        ? 'px-3 py-1 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-xs transition'
+        : 'px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+
+      if (!isDir) {
+        if (!document.getElementById('prototypeFrame').src) {
+          loadScreenById(activeScreenId);
+        } else {
+          populateViewerDropdown();
+        }
+      } else {
+        document.getElementById('topHeading').textContent = 'Complete 58-Screen Prototype';
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname);
+        }
+      }
+      renderModuleNav();
+    }
+
+    function populateViewerDropdown() {
+      const sel = document.getElementById('viewerScreenSelect');
+      const list = activeTour
+        ? activeTour.ids.map(id => SCREENS.find(s => s.id === id)).filter(Boolean)
+        : SCREENS;
+
+      sel.innerHTML = list.map((s, idx) => `<option value="${s.id}">${s.id} — ${s.title}</option>`).join('');
+      if (list.some(s => s.id === activeScreenId)) {
+        sel.value = activeScreenId;
+      }
+
+      const tb = document.getElementById('tourBadge');
+      if (activeTour && activeTour.ids.includes(activeScreenId)) {
+        const pos = activeTour.ids.indexOf(activeScreenId) + 1;
+        tb.textContent = `${activeTour.name}: ${pos}/${activeTour.ids.length}`;
+        tb.classList.remove('hidden');
+      } else {
+        tb.classList.add('hidden');
+      }
+    }
+
+    function openSingleInViewer(id) {
+      activeTour = null;
+      setMode('viewer');
+      loadScreenById(id);
+    }
+
+    function loadScreenById(id) {
+      const scr = SCREENS.find(s => s.id === id) || SCREENS[0];
+      activeScreenId = scr.id;
+
+      // If user clicked an in-screen link outside the active tour, exit tour mode gracefully
+      if (activeTour && !activeTour.ids.includes(scr.id)) {
+        activeTour = null;
+      }
+
+      document.getElementById('prototypeFrame').src = './' + scr.path;
+      document.getElementById('viewerExternalLink').href = './' + scr.path;
+      document.getElementById('topHeading').textContent = `${scr.id} • ${scr.title}`;
+      document.getElementById('topCountPill').textContent = MODULES.find(m => m.id === scr.module).label;
+
+      try { history.replaceState(null, '', '#' + scr.id); } catch (_) {}
+
+      const autoMobile = scr.platform === 'Mobile' || scr.id === 'M8-03';
+      setViewport(autoMobile ? 'mobile' : 'desktop');
+      populateViewerDropdown();
+    }
+
+    function stepViewer(dir) {
+      const list = activeTour ? activeTour.ids : SCREENS.map(s => s.id);
+      const curIdx = Math.max(0, list.indexOf(activeScreenId));
+      const nextIdx = (curIdx + dir + list.length) % list.length;
+      loadScreenById(list[nextIdx]);
+    }
+
+    function setViewport(vp) {
+      const wrap = document.getElementById('previewFrameWrap');
+      if (vp === 'mobile') {
+        wrap.style.width = '412px';
+        wrap.style.maxWidth = '100%';
+      } else if (vp === 'tablet') {
+        wrap.style.width = '820px';
+        wrap.style.maxWidth = '100%';
+      } else {
+        wrap.style.width = '100%';
+        wrap.style.maxWidth = '100%';
+      }
+
+      document.querySelectorAll('.vp-btn').forEach(btn => {
+        if (btn.dataset.vp === vp) {
+          btn.className = 'vp-btn px-2.5 py-1 rounded-md font-semibold bg-white text-blue-700 shadow-xs transition';
+        } else {
+          btn.className = 'vp-btn px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+    }
+
+    // Listen to bidirectional navigation messages from all 58 embedded screens!
+    window.addEventListener('message', function (ev) {
+      const data = ev.data || {};
+      if (data.type === 'MEDEQUIP_NAV' && data.screenId) {
+        if (currentMode !== 'viewer') setMode('viewer');
+        loadScreenById(data.screenId);
+      } else if (data.type === 'MEDEQUIP_LOADED' && data.screenId) {
+        activeScreenId = data.screenId;
+        populateViewerDropdown();
+      }
+    });
+
+    // Keyboard shortcuts: Alt+Left / Alt+Right to step screens
+    window.addEventListener('keydown', function (e) {
+      if (currentMode !== 'viewer') return;
+      if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); stepViewer(1); }
+      if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); stepViewer(-1); }
+    });
+
+    function resetDemoState() {
+      try {
+        window.localStorage.removeItem('medequip_branch_scope');
+      } catch (_) {}
+      if (currentMode === 'viewer') {
+        loadScreenById(activeScreenId);
+      }
+      showToast('Cleared shared branch & prototype session state.', 'success');
+    }
+
+    // ==================== TOAST ====================
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      const dot = document.getElementById('toastDot');
+      document.getElementById('toastText').textContent = msg;
+      dot.className = 'w-2 h-2 rounded-full flex-shrink-0 ' + (
+        type === 'error' ? 'bg-rose-400' : type === 'info' ? 'bg-blue-400' : 'bg-emerald-400'
+      );
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+    }
+
+    // Initial Render & Deep-Link Hash Support (#M8-01)
+    renderProtocolBanner();
+    renderModuleNav();
+    renderTours();
+    renderDirectory();
+
+    const hashId = (window.location.hash || '').replace('#', '').toUpperCase();
+    if (hashId && SCREENS.some(s => s.id === hashId)) {
+      openSingleInViewer(hashId);
+    }
+  </script>
+</body>
+</html>
